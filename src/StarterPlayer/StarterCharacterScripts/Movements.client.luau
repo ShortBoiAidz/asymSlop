@@ -1,23 +1,45 @@
 --!nocheck
+--!nolint UnknownGlobal
+--!nolint CommentDirective
 
-local constants = require("../../ReplicatedStorage/Shared/constants");
+local constants = require(game.ReplicatedStorage.Shared.constants);
 
+--&=========================================
 local playerHumanoid = constants.playerHumanoid;
 local Game = constants.Game;
 local Enum = constants.Enum;
-local UserInputService = Game:GetService("UserInputService");
+local UserInputService = constants.UserInputService;
+local Team = Game.Players.LocalPlayer.Team;
+--&=========================================
 
-playerHumanoid.WalkSpeed = 16;
-playerHumanoid.JumpPower = 50;
---note^ Default shit for neutral team
+--SECTION - Defining functions
+function defaultMode()
+	playerHumanoid.WalkSpeed = 16
+	playerHumanoid.JumpPower = 50
+end
 
-if Game.Players.LocalPlayer.Team == (Game.Teams["Survivors"] or Game.Teams["Killers"]) then
+function survivorMode()
 	playerHumanoid.WalkSpeed = 12
 	playerHumanoid.JumpPower = false
 end
---note^ Checks if survivor or killer, then sets walkspeed and removes jumping
 
--- checks if LSHIFT is pressed
+function goBerserk()
+	if constants.ShortBoiAidz then
+		playerHumanoid.WalkSpeed = 120
+		playerHumanoid.JumpPower = 120
+	else
+		survivorMode()
+	end
+end
+--!SECTION - Defining functions
+
+--SECTION - Applying movements
+if Team == Game.Teams["Survivors"] then
+	survivorMode()
+elseif Team == Game.Teams["Neutral"] then
+	defaultMode()
+end
+
 UserInputService.InputBegan:Connect(function(input)
 	if input.KeyCode == Enum.KeyCode.LeftShift then
 		playerHumanoid.WalkSpeed = 32
@@ -30,12 +52,13 @@ UserInputService.InputEnded:Connect(function(input)
 		playerHumanoid.WalkSpeed = 12
 	end
 end)
+--!SECTION - Applying movements
 
---& aiden privileges yaey
+--NOTE - Haha lmao I can jump and you can't
 UserInputService.InputEnded:Connect(function(input)
-	if input.KeyCode == Enum.KeyCode.F and Game.Players.ShortBoiAidz then
-		playerHumanoid.JumpPower = 120
-		playerHumanoid.WalkSpeed = 120
+	if input.KeyCode == Enum.KeyCode.F then
+		goBerserk()
 	end
+
 end)
---note^ This is for me because I am better than everybody else and I can give myself privileges. I doubt they'll even know this function exists lmao
+--note^ - This is for me because I am better than everybody else and I can give myself privileges. I doubt they'll even know this function exists lmao

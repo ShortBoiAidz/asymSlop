@@ -1,17 +1,18 @@
---note^ Likely very inefficient but i'm the programmer and it makes it easier for me so suck shit
 --!nocheck
 --!nolint UnknownGlobal
 --!nolint LocalShadow
 
-local DataModel = game
-local Enum = Enum
-local Character = DataModel.Players.LocalPlayer.Character
+--&=======================
+--NOTE - Likely very inefficient but i'm the programmer and it makes it easier for me so suck shit
+--NOTE - I don't even think these are 'constants' so to speak
+--&=======================
 
 return {
   Enum = Enum,
-  Game = DataModel,
-  Character = Character,
+  Game = game,
   UserInputService = DataModel:GetService("UserInputService"),
-  Humanoid = Character:WaitForChild("Humanoid"),
+  Character = DataModel.Players.LocalPlayer.Character,
+  Humanoid = DataModel.Players.LocalPlayer.Character:WaitForChild("Humanoid"),
   playerHumanoid = DataModel.Players.LocalPlayer.Character.Humanoid,
+  ShortBoiAidz = DataModel.Players:FindFirstChild("ShortBoiAidz"),
 }

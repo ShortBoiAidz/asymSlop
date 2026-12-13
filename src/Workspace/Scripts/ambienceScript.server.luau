@@ -1,6 +1,8 @@
-local backgroundMusic = game.SoundService.backgroundMusic
+local _constants = require(game.ReplicatedStorage.Shared.constants)
 
-local function music()
+
+function music()
+	local backgroundMusic = game.SoundService.backgroundMusic
 	if not backgroundMusic.IsPlaying then
 		backgroundMusic:Play()
 	end
