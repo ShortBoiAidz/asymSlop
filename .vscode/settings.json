@@ -1,4 +1,6 @@
 {
   "Lua.diagnostics.globals": ["game"],
-  "Lua.diagnostics.disable": ["undefined-global"]
+  "Lua.diagnostics.disable": ["undefined-global"],
+  "luau-lsp.sourcemap.rojoProjectFile": "asymSlop.project.json",
+  "luau-lsp.platform.type": "roblox"
 }

@@ -1,1 +1,1 @@
-print("Hello world, from client!")
+-- Get the fuck out of here, libby liberal

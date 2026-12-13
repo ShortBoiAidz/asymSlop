@@ -15,3 +15,10 @@
 
 # Misc
 .DS_Store
+*.project.json
+/.vscode
+
+# Roblox Studio
+/src/Workspace/ReplicatedStorage
+/src/ServerScriptService
+/src/ServerStorage

@@ -1,5 +1,3 @@
---!nocheck
-
 local backgroundMusic = game.SoundService.backgroundMusic
 
 local function music()
